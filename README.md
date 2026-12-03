@@ -1,0 +1,71 @@
+# SeatDesk
+
+A local demonstration bus booking desk built with FastAPI, SQLAlchemy, SQLite, and plain HTML/CSS/JavaScript. The supplied data and assistant are deterministic and run offline.
+
+## Run
+
+Open this folder in VS Code, then open **Terminal → New Terminal**. These commands are for Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python load_seed.py
+uvicorn main:app --port 8000
+```
+
+Keep the API terminal open. Open a second VS Code terminal for the browser page:
+
+```powershell
+python -m http.server 5500 --directory web
+```
+
+Open `http://localhost:5500` in a browser. The API documentation is at `http://127.0.0.1:8000/docs`. To stop either server, focus its terminal and press `Ctrl+C`. To save edits in VS Code, press `Ctrl+S`; the project files are in this repository folder.
+
+## Configuration
+
+Copy `.env.example` to `.env` before running the API. `DATABASE_URL` defaults to a local SQLite file named `seatdesk.db`; `JWT_SECRET` and `JWT_EXPIRE_MINUTES` configure login tokens; `LLM_MODE=mock` selects the offline trip parser; `GEMINI_API_KEY` is blank and unused in mock mode. The development JWT secret in `.env.example` is only for local learning. The `.env`, database files, notification log, Python cache, and virtual environment are ignored by Git.
+
+For a hosted PostgreSQL database, set `DATABASE_URL` to its SQLAlchemy URL and install the matching PostgreSQL driver. Because the seed inserts explicit IDs, set each serial sequence to its table's maximum ID after loading; for example: `SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT MAX(id) FROM users));` Repeat with each table name. Hosted LLM mode is optional and is not needed for the project checkpoints; mock mode is the supported default.
+
+## Endpoints
+
+| Method and path | Role | Success | Main failures |
+| --- | --- | --- | --- |
+| `GET /health` | Anyone | 200 | — |
+| `POST /auth/register` | Anyone | 201 | 400 duplicate email; 422 invalid/missing fields or password length |
+| `POST /auth/login` | Anyone | 200 | 401 wrong email or password |
+| `GET /auth/me` | Signed-in user | 200 | 401 missing, invalid, or expired token |
+| `GET /trips` | Anyone | 200 page | 422 invalid query |
+| `GET /trips/{trip_id}` | Anyone | 200 trip | 404 unknown trip |
+| `POST /bookings` | Passenger | 201 booking | 401, 403, 404, 400, 422 |
+| `GET /bookings` | Passenger (own) or operator (all) | 200 page | 401; 403 conductor |
+| `POST /bookings/{booking_id}/pay` | Owning passenger | 200 confirmed booking | 401, 403, 404, 400 |
+| `PATCH /bookings/{booking_id}/status` | Operator or conductor | 200 booking | 401, 403, 404, 400, 422 |
+| `POST /bookings/{booking_id}/cancel` | Owning passenger | 200 cancellation | 401, 403, 404, 400 |
+| `GET /operator/summary` | Operator | 200 summary | 401, 403 |
+| `POST /operator/release-stale-holds` | Operator | 200 released IDs | 401, 403 |
+| `GET /routes/{route_id}/timetable` | Anyone | 200 merged trips | 404 unknown route; 422 missing operator |
+| `POST /ai/search` | Anyone | 200 parsed search | 422 invalid body; 502 empty/invalid model reply |
+| `GET /advisories/search` | Anyone | 200 ranked advisories | 422 invalid query |
+
+All errors use the JSON `detail` field. Database responses use response models so password hashes stay on the server. Booking and refund time rules use the fixed `DESK_NOW` value in the supplied seed file.
+
+## Algorithms
+
+| Function | Complexity | Notes |
+| --- | --- | --- |
+| `merge_sorted` | O(n + m) | Two pointers; ties prefer the first list. |
+| `second_highest_fare` | O(n) | Single pass over distinct largest values. |
+| `duplicate_bookings` | O(n + k log k) | Count pairs, then sort duplicate pairs. |
+| `pairs_for_budget_nested` | O(n²) | Checks each index pair once; 1,225 comparisons for 50 fares. |
+| `pairs_for_budget_hashed` | O(n + r log r) | Stores prior indices by fare; 50 lookups for 50 fares. |
+
+Dictionary lookup checks a key directly through its hash rather than scanning every fare, so the lookup count grows once per input item instead of once per pair.
+
+## Verification log
+
+This section will contain the observed seed-loader output, SQL report results, API walkthrough W01–W28, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F10. Capture the output in the VS Code terminal and browser after running the steps; do not copy the expected values as if they were observed.
+
+Seed data reference: `python seed_data.py` prints `{'users': 20, 'routes': 10, 'trips': 50, 'bookings': 110, 'ledger': 102}`. The loader is expected to print `loaded: users=20 routes=10 trips=50 bookings=110 ledger=102` each time it runs.
