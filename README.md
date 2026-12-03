@@ -4,10 +4,10 @@ A local demonstration bus booking desk built with FastAPI, SQLAlchemy, SQLite, a
 
 ## Run
 
-Open this folder in VS Code, then open **Terminal → New Terminal**. These commands are for Windows PowerShell:
+Open this saved folder in VS Code, then open **Terminal → New Terminal**. Python 3.11 or newer is required; this computer has Python 3.14, which is new enough. First check it with `py --version`. These commands are for Windows PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv
+py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
