@@ -69,6 +69,7 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 ### Observed so far
 
 - W01, `GET /health`: HTTP 200; response body `{"status":"ok"}`; response header `X-Process-Time: 0.028674` was present.
+- W08, `GET /trips` with `page=1` and `limit=10`: HTTP 200; total 40, page 1, limit 10; ids `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`. The first item was Bengaluru to Chennai, Highway Kings, AC Sleeper, fare INR 920, with 26 seats left.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
 The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W28, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
