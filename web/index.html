@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatDesk | Find a bus</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">SeatDesk<span>.</span></a>
+    <p>Intercity trips, made simple</p>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR NEXT JOURNEY</p>
+      <h1>Find your next bus</h1>
+      <p>Search trips, check seats and reserve a seat in a few steps.</p>
+    </section>
+
+    <section class="panel login-panel" aria-labelledby="login-title">
+      <div>
+        <p class="eyebrow">PASSENGER ACCOUNT</p>
+        <h2 id="login-title">Sign in</h2>
+      </div>
+      <form id="login-form" class="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="button button-dark">Sign in</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ROUTE SEARCH</p>
+          <h2 id="search-title">Where would you like to go?</h2>
+        </div>
+      </div>
+      <form id="search-form" class="search-form">
+        <div class="field">
+          <label for="origin">From</label>
+          <input id="origin" name="origin" type="text" placeholder="e.g. Pune">
+        </div>
+        <div class="field">
+          <label for="destination">To</label>
+          <input id="destination" name="destination" type="text" placeholder="e.g. Goa">
+        </div>
+        <div class="field">
+          <label for="max-fare">Maximum fare (INR)</label>
+          <input id="max-fare" name="max-fare" type="text" inputmode="numeric" placeholder="Any fare">
+        </div>
+        <button type="submit" class="button button-primary">Search trips</button>
+      </form>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <section id="trip-list" class="trip-list" aria-label="Available trips"></section>
+  </main>
+
+  <footer class="footer">SeatDesk · Demo booking desk</footer>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

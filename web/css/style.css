@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2a32;
+  --muted: #71808a;
+  --line: #e3e9e9;
+  --surface: #ffffff;
+  --canvas: #f4f7f6;
+  --brand: #087e79;
+  --brand-dark: #08635f;
+  --soft: #eaf5f3;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 max(6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.brand span { color: var(--brand); }
+.topbar p, .intro > p:last-child { color: var(--muted); }
+.page-shell { width: min(1050px, calc(100% - 40px)); margin: 0 auto; }
+.intro { padding: 46px 0 28px; }
+.eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; }
+h1, h2 { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: -0.04em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+h2 { font-size: 1.25rem; }
+.intro > p:last-child { margin: 10px 0 0; }
+
+.panel {
+  margin: 18px 0;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(25 55 55 / 4%);
+}
+
+.login-panel { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start; }
+.login-form { display: grid; grid-template-columns: 90px minmax(120px, 1fr) 90px minmax(120px, 1fr) auto; gap: 10px; align-items: center; }
+label { color: #45545c; font-size: 0.84rem; font-weight: 600; }
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: #fbfcfc;
+  border: 1px solid #dbe3e3;
+  border-radius: 9px;
+  font: inherit;
+}
+input:focus { outline: 3px solid rgb(8 126 121 / 14%); border-color: var(--brand); }
+.search-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px; align-items: end; margin-top: 20px; }
+.field { display: grid; gap: 7px; }
+.button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.button:hover { transform: translateY(-1px); }
+.button-primary { background: var(--brand); }
+.button-primary:hover { background: var(--brand-dark); }
+.button-dark { background: #263940; }
+.button-dark:hover { background: #17282e; }
+.message { min-height: 24px; margin: 18px 4px 8px; color: var(--brand-dark); font-weight: 600; }
+.trip-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-bottom: 48px; }
+.trip-card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 22px rgb(25 55 55 / 4%); }
+.trip-card h3 { margin: 0 0 16px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 1.1rem; }
+.trip-card p { margin: 8px 0; color: var(--muted); font-size: 0.9rem; }
+.trip-card .trip-fare { color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.trip-card .book-btn { width: 100%; margin-top: 12px; }
+.empty { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); background: white; border: 1px dashed #cbd7d6; border-radius: 14px; }
+.footer { padding: 22px; color: var(--muted); text-align: center; font-size: .85rem; border-top: 1px solid var(--line); background: white; }
+
+@media (max-width: 760px) {
+  .login-panel { grid-template-columns: 1fr; }
+  .login-form { grid-template-columns: 1fr 1fr; }
+  .search-form { grid-template-columns: 1fr 1fr; }
+  .search-form .button { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .page-shell { width: min(100% - 28px, 1050px); }
+  .topbar { padding: 0 18px; }
+  .topbar p { font-size: .8rem; }
+  .panel { padding: 20px 16px; }
+  .login-form, .search-form { grid-template-columns: 1fr; }
+  .login-form .button, .search-form .button { width: 100%; }
+}
