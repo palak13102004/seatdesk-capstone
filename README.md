@@ -77,6 +77,7 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W13, `GET /trips/999`: HTTP 404; response body `{"detail":"Unknown trip"}`.
 - W14, `POST /auth/login` with the seeded passenger credentials: HTTP 200; returned `token_type: bearer` and an access token.
 - W15, `GET /auth/me` before authorizing Swagger with that token: HTTP 401; response body `{"detail":"Not authenticated"}`. Repeat after authorization to verify the authenticated user.
+- W16, after authorizing Swagger with the login token, `GET /auth/me`: HTTP 200; user id 6, `diya@mail.test`, Diya Rao, role `passenger`.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
 The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W28, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
