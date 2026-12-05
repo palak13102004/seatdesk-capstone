@@ -90,8 +90,9 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W26, authorized passenger `GET /operator/summary`: HTTP 403; response body `{"detail":"Not enough permissions"}`. The logged-in user has the `passenger` role, so operator access is denied.
 - W27, `GET /routes/1/timetable?operator_a=highway%20kings&operator_b=coastline%20express`: HTTP 200 with an empty array. Operator names were submitted lowercase; retry with the exact seeded capitalization (`Highway Kings`, `Coastline Express`) because the endpoint matches names exactly.
 - W28, `GET /routes/1/timetable?operator_a=Highway%20Kings&operator_b=Coastline%20Express`: HTTP 200; returned four departures sorted by time, trip ids 2, 3, 4, and 5, alternating between the two operators.
+- W29, `GET /advisories/search?q=cancellation%20refund&top_k=3`: HTTP 200; returned three ranked results: “Cancellation and refund policy” (score 0.4951), “Delayed departure” (0.1826), and “Boarding time” (0.1387).
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
-The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W28, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
+The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W29, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
 
 Seed data reference: `python seed_data.py` prints `{'users': 20, 'routes': 10, 'trips': 50, 'bookings': 110, 'ledger': 102}`. The loader is expected to print `loaded: users=20 routes=10 trips=50 bookings=110 ledger=102` each time it runs.
