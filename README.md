@@ -79,6 +79,16 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - R3, trips with no bookings: ids 13, 17, 20, 50 (zero bookings each).
 - R4, stale held bookings before the cutoff: 12 rows, ids 8, 11, 14, 25, 28, 58, 63, 78, 104, 105, 106, 107.
 - R5, ledger totals: charge 91 entries / INR 196,560; refund 13 entries / INR 13,766.
+- CORS-01, preflight from `http://localhost:5500` for `GET /trips` requesting `authorization`: HTTP 200; allowed origin echoed, authorization allowed, credentials enabled, and `X-Process-Time` present.
+- CORS-02, preflight from `http://localhost:5501` for `GET /trips` requesting `authorization`: HTTP 400 `Disallowed CORS origin`; response had no `access-control-allow-origin` header.
+- Auth validation, empty registration body: response listed required fields `email`, `password`, and `full_name` as missing (HTTP status was not included in the pasted response).
+- Auth validation, short password `short`: response `{"detail":"Password must be 8 to 72 bytes"}` (HTTP status was not included in the pasted response).
+- Auth validation, duplicate registration for `diya@mail.test`: response `{"detail":"Email already registered"}` (HTTP status was not included in the pasted response).
+- Auth validation, login for `diya@mail.test` with an incorrect password: response `{"detail":"Wrong email or password"}` (HTTP status was not included in the pasted response).
+- Browser fare validation: nonnumeric max fare showed `Max fare must be a positive whole number`.
+- Browser fare filter: max fare INR 600 showed 12 matching trips.
+- Browser unauthenticated booking: after removing the stale SeatDesk token, clicking `Book one seat` showed `Please log in first` without creating a booking.
+- Seed loader, verified against an isolated SQLite database in the Codex work folder to preserve the existing project DB: printed `loaded: users=20 routes=10 trips=50 bookings=110 ledger=102`.
 
 - W01, `GET /health`: HTTP 200; response body `{"status":"ok"}`; response header `X-Process-Time: 0.028674` was present.
 - W08, `GET /trips` with `page=1` and `limit=10`: HTTP 200; total 40, page 1, limit 10; ids `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`. The first item was Bengaluru to Chennai, Highway Kings, AC Sleeper, fare INR 920, with 26 seats left.
@@ -106,6 +116,6 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W30, `POST /ai/search` with `{ "query": "Find AC buses from Pune to Goa under 1000" }`: HTTP 200; parsed filters were Pune to Goa, max fare INR 1,000, AC Seater; one matching trip, id 45, Coastline Express, fare INR 890, with 38 seats left.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
-The remaining verification log still needs the observed seed-loader output, API walkthrough W02–W30, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
+The known verification results above are recorded. Compare any remaining assessment-specific API or browser checklist with the submitted requirements before marking those checkpoints complete.
 
 Seed data reference: `python seed_data.py` prints `{'users': 20, 'routes': 10, 'trips': 50, 'bookings': 110, 'ledger': 102}`. The loader is expected to print `loaded: users=20 routes=10 trips=50 bookings=110 ledger=102` each time it runs.
