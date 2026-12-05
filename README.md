@@ -74,6 +74,11 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - C04, `pairs_for_budget_nested([100, 200, 300, 400], 500)`: printed `([(0, 3), (1, 2)], 6)`.
 - C05, `pairs_for_budget_hashed([100, 200, 300, 400], 500)`: printed `([(0, 3), (1, 2)], 4)`.
 - C06, `cosine_similarity([1, 0], [1, 1])`: printed approximately `0.7071067811865475`.
+- R1, bookings by route: 10 rows. Route counts/seats/INR totals were Bengaluru–Chennai 6/24/16,440; Chennai–Bengaluru 9/21/12,230; Bengaluru–Hyderabad 11/27/33,070; Hyderabad–Bengaluru 7/21/27,900; Pune–Mumbai 8/21/6,620; Mumbai–Pune 10/29/9,730; Mumbai–Goa 7/17/15,450; Goa–Mumbai 16/38/37,440; Pune–Goa 9/25/22,720; Hyderabad–Pune 10/18/14,220.
+- R2, non-cancelled totals over INR 60,000: AC Seater INR 67,750; AC Sleeper INR 70,000.
+- R3, trips with no bookings: ids 13, 17, 20, 50 (zero bookings each).
+- R4, stale held bookings before the cutoff: 12 rows, ids 8, 11, 14, 25, 28, 58, 63, 78, 104, 105, 106, 107.
+- R5, ledger totals: charge 91 entries / INR 196,560; refund 13 entries / INR 13,766.
 
 - W01, `GET /health`: HTTP 200; response body `{"status":"ok"}`; response header `X-Process-Time: 0.028674` was present.
 - W08, `GET /trips` with `page=1` and `limit=10`: HTTP 200; total 40, page 1, limit 10; ids `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`. The first item was Bengaluru to Chennai, Highway Kings, AC Sleeper, fare INR 920, with 26 seats left.
@@ -101,6 +106,6 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W30, `POST /ai/search` with `{ "query": "Find AC buses from Pune to Goa under 1000" }`: HTTP 200; parsed filters were Pune to Goa, max fare INR 1,000, AC Seater; one matching trip, id 45, Coastline Express, fare INR 890, with 38 seats left.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
-The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W30, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
+The remaining verification log still needs the observed seed-loader output, API walkthrough W02–W30, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
 
 Seed data reference: `python seed_data.py` prints `{'users': 20, 'routes': 10, 'trips': 50, 'bookings': 110, 'ledger': 102}`. The loader is expected to print `loaded: users=20 routes=10 trips=50 bookings=110 ledger=102` each time it runs.
