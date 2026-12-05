@@ -71,6 +71,7 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - C01, `merge_sorted([1, 4, 7], [2, 4, 6])`: printed `[1, 2, 4, 4, 6, 7]`.
 - C02, `second_highest_fare([100, 500, 500, 250])`: printed `250`.
 - C03, `duplicate_bookings` with duplicate passenger/trip input: printed `[(1, 10)]`.
+- C04, `pairs_for_budget_nested([100, 200, 300, 400], 500)`: printed `([(0, 3), (1, 2)], 6)`.
 
 - W01, `GET /health`: HTTP 200; response body `{"status":"ok"}`; response header `X-Process-Time: 0.028674` was present.
 - W08, `GET /trips` with `page=1` and `limit=10`: HTTP 200; total 40, page 1, limit 10; ids `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`. The first item was Bengaluru to Chennai, Highway Kings, AC Sleeper, fare INR 920, with 26 seats left.
