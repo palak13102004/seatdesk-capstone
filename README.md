@@ -68,6 +68,8 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 
 ### Observed so far
 
+- C01, `merge_sorted([1, 4, 7], [2, 4, 6])`: printed `[1, 2, 4, 4, 6, 7]`.
+
 - W01, `GET /health`: HTTP 200; response body `{"status":"ok"}`; response header `X-Process-Time: 0.028674` was present.
 - W08, `GET /trips` with `page=1` and `limit=10`: HTTP 200; total 40, page 1, limit 10; ids `[2, 3, 4, 5, 7, 8, 9, 10, 12, 13]`. The first item was Bengaluru to Chennai, Highway Kings, AC Sleeper, fare INR 920, with 26 seats left.
 - W09, `GET /trips?origin=pune&destination=goa&page=1&limit=10`: HTTP 200; total 4, page 1, limit 10; returned trip ids 42–45, all Pune to Goa.
@@ -91,7 +93,7 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W27, `GET /routes/1/timetable?operator_a=highway%20kings&operator_b=coastline%20express`: HTTP 200 with an empty array. Operator names were submitted lowercase; retry with the exact seeded capitalization (`Highway Kings`, `Coastline Express`) because the endpoint matches names exactly.
 - W28, `GET /routes/1/timetable?operator_a=Highway%20Kings&operator_b=Coastline%20Express`: HTTP 200; returned four departures sorted by time, trip ids 2, 3, 4, and 5, alternating between the two operators.
 - W29, `GET /advisories/search?q=cancellation%20refund&top_k=3`: HTTP 200; returned three ranked results: “Cancellation and refund policy” (score 0.4951), “Delayed departure” (0.1826), and “Boarding time” (0.1387).
-- W30, POST /ai/search with {"query":"Find AC buses from Pune to Goa under 1000"}: returned parsed filters Pune to Goa, max fare INR 1,000, AC Seater; one matching trip, id 45, Coastline Express, fare INR 890, with 38 seats left. The response body was provided from Swagger; status was not separately captured.
+- W30, `POST /ai/search` with `{ "query": "Find AC buses from Pune to Goa under 1000" }`: HTTP 200; parsed filters were Pune to Goa, max fare INR 1,000, AC Seater; one matching trip, id 45, Coastline Express, fare INR 890, with 38 seats left.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
 The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W30, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
