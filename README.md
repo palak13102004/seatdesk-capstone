@@ -84,6 +84,7 @@ Dictionary lookup checks a key directly through its hash rather than scanning ev
 - W20, `GET /trips/45` after booking #112: HTTP 200; Pune to Goa, fare INR 890, `seats_left` decreased to 37.
 - W21, payment of booking #112: response showed passenger id 6, 1 seat, and status `confirmed`.
 - W22, authorized `GET /bookings?status=confirmed&page=1&limit=10`: HTTP 200; total 4 confirmed bookings; booking #112 appeared for trip 45, one seat, INR 890.
+- W23, authorized `POST /bookings/112/cancel` after payment: HTTP 200; booking #112 status changed to `cancelled`, with `refund_inr: 801`.
 - Browser booking: searched Pune to Goa and successfully held booking `#111` for INR 620. The page showed 40 seats left for that trip after the booking.
 
 The remaining verification log still needs the observed seed-loader output, SQL report results, API walkthrough W02–W28, Part C checkpoints, CORS preflight results, and browser checkpoints F1–F8 and F10. Record terminal and browser results after running those steps; do not copy expected values as if they were observed.
